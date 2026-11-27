@@ -18,6 +18,7 @@ from random import randint
 from re import compile as re_compile
 from xml.etree.ElementTree import (
     Element as ET_Element,
+    ParseError as ET_ParseError,
     XML as ET_XML,
     XMLParser as ET_XMLParser,
 )
@@ -2450,28 +2451,42 @@ class YouTubeDataClient(YouTubeLoginClient):
                 stream=stream,
                 cache=cache,
             )
-            if response is None:
-                return False, True
-            with response:
-                status_code = response.status_code
-                if status_code == 429:
-                    return False, True
-                if status_code == 404:
-                    content = None
-                elif stream:
-                    parser = ET_XMLParser(encoding='utf-8')
-                    for chunk in response.iter_content(chunk_size=(8 * 1024)):
-                        if chunk:
-                            parser.feed(chunk)
-                    content = parser.close()
-                else:
-                    response.encoding = 'utf-8'
-                    content = ET_XML(response.content)
+            content = None
+            feed_failed = response is None
+            if response is not None:
+                with response:
+                    status_code = response.status_code
+                    if status_code != 200:
+                        # YouTube answers feed requests of many channels with
+                        # 404 or 503 at times, an HTML error page
+                        feed_failed = True
+                    else:
+                        try:
+                            if stream:
+                                parser = ET_XMLParser(encoding='utf-8')
+                                for chunk in response.iter_content(
+                                        chunk_size=(8 * 1024)):
+                                    if chunk:
+                                        parser.feed(chunk)
+                                content = parser.close()
+                            else:
+                                response.encoding = 'utf-8'
+                                content = ET_XML(response.content)
+                        except ET_ParseError:
+                            feed_failed = True
+                            content = None
+
+            v3_items = None
+            if feed_failed:
+                # The same latest videos from the Data API, with the API keys:
+                # one unit of the daily quota per channel
+                v3_items = self._get_feed_from_api(item_id, channel_id)
 
             _output = {
                 'channel_id': channel_id,
                 'content': content,
-                'refresh': content is not None,
+                'v3_items': v3_items,
+                'refresh': content is not None or v3_items is not None,
             }
             feeds = output['feeds']
             if item_id in feeds:
@@ -2515,7 +2530,13 @@ class YouTubeDataClient(YouTubeLoginClient):
                 refresh_feed = feed.get('refresh')
                 root = feed.get('content')
 
-                if refresh_feed and root is not None:
+                v3_items = feed.get('v3_items')
+                if refresh_feed and v3_items is not None:
+                    feed_items = v3_items
+                    if feed_items:
+                        channel_name = (feed_items[0]['snippet']['channelTitle']
+                                        or channel_name)
+                elif refresh_feed and root is not None:
                     channel_name = findtext(
                         root,
                         'atom:author/atom:name',
@@ -3114,6 +3135,56 @@ class YouTubeDataClient(YouTubeLoginClient):
             'error_message': message,
         }
         return 'API request error', info, details, data, exception
+
+    def _get_feed_from_api(self, playlist_id, channel_id, max_results=15):
+        """
+        The latest videos of an uploads playlist as _parse_feeds builds them
+        from a feed, or None if the Data API is not available or fails
+        """
+        if not self.v3_api_available():
+            return None
+        json_data = self.get_playlist_items(
+            playlist_id,
+            max_results=max_results,
+            do_auth=False,
+            notify=False,
+        )
+        if not json_data or 'items' not in json_data:
+            error = (json_data or {}).get('error')
+            if isinstance(error, dict) and error.get('code') == 404:
+                # e.g. a channel without long videos has no UULF playlist
+                return []
+            return None
+        items = []
+        for item in json_data['items']:
+            snippet = item.get('snippet') or {}
+            video_id = (snippet.get('resourceId') or {}).get('videoId')
+            if not video_id:
+                continue
+            owner_id = snippet.get('videoOwnerChannelId') or channel_id
+            published = snippet.get('publishedAt')
+            if not published:
+                continue
+            items.append({
+                'kind': 'youtube#video' if channel_id else 'youtube#playlistitem',
+                'id': video_id if channel_id else None,
+                'snippet': {
+                    'videoOwnerChannelId': owner_id,
+                    'playlistId': playlist_id,
+                    'channelTitle': (snippet.get('videoOwnerChannelTitle')
+                                     or snippet.get('channelTitle', '')),
+                    'resourceId': {'videoId': video_id},
+                    'title': snippet.get('title', ''),
+                    'description': snippet.get('description', ''),
+                    'publishedAt': strptime(published),
+                },
+                'statistics': {
+                    'likeCount': 0,
+                    'viewCount': 0,
+                },
+                '_partial': True,
+            })
+        return items
 
     def api_request(self,
                     client='v3',

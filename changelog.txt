@@ -1,3 +1,11 @@
+## v7.4.4.13 (TV interface fork)
+### Fixed
+- "My Subscriptions" and the subscriptions in the TV interface stayed empty
+  on a new installation: YouTube currently answers the RSS feeds of most
+  channels with 404 or 503. When a channel's feed fails, its latest videos
+  are fetched from the Data API with the API keys instead (one unit of the
+  daily quota per channel, only when the cached feed is refreshed).
+
 ## v7.4.4.12 (TV interface fork)
 ### Changed
 - Own add-on id plugin.video.youtube.tv and name "YouTube für TV", so the
