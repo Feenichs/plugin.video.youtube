@@ -24,6 +24,7 @@ from ...kodion.constants import (
     CHANNEL_ID,
     CONTAINER_ID,
     HOME_WINDOW_ACTIVE,
+    HOME_WINDOW_REFRESH,
     HOME_WINDOW_TAB,
     MARK_AS_LABEL,
     PLAYLIST_ID,
@@ -132,6 +133,7 @@ class HomeWindow(xbmcgui.WindowXML):
         # refresh postponed while a video is playing in the background
         self._refresh_pending = False
         self._player = _PlayerEvents(self._on_playback_end)
+        self._addon_events = _AddonEvents(self._on_refresh_request)
 
     def setup(self, context):
         self._context = context
@@ -991,6 +993,11 @@ class HomeWindow(xbmcgui.WindowXML):
         else:
             self._refresh_view(delay=0)
 
+    def _on_refresh_request(self):
+        """Signed in elsewhere, e.g. for the own API keys"""
+        if self._initialised and not self._closing:
+            self._start(self._wait_and_refresh, True)
+
     def _on_playback_end(self):
         if not self._refresh_pending or self._closing:
             return
@@ -1086,6 +1093,19 @@ class HomeWindow(xbmcgui.WindowXML):
         thread.daemon = True
         thread.start()
         return thread
+
+
+class _AddonEvents(xbmc.Monitor):
+    """Notifications of the add-on's other invocations"""
+
+    def __init__(self, on_refresh_request):
+        super(_AddonEvents, self).__init__()
+        self._on_refresh_request = on_refresh_request
+
+    def onNotification(self, sender, method, data):
+        if (sender == ADDON_ID
+                and method.partition('.')[2] == HOME_WINDOW_REFRESH):
+            self._on_refresh_request()
 
 
 class _PlayerEvents(xbmc.Player):

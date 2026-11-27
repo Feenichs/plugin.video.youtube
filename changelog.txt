@@ -1,3 +1,13 @@
+## v7.4.4.15 (TV interface fork)
+### Fixed
+- After confirming the code of a sign-in started by the add-on (for the own
+  API keys), the lists stayed empty until Kodi was restarted: the add-on
+  kept its client with the old tokens. It now takes over tokens stored by
+  another sign-in, and the TV interface reloads its rows and menu after
+  signing in.
+- Channels whose feed failed got no videos from the Data API either: its
+  dates (e.g. "2026-11-26T10:00:00Z") were read with the feed's date format.
+
 ## v7.4.4.14 (TV interface fork)
 ### Fixed
 - With own API keys, the lists of the account (subscriptions, playlists,

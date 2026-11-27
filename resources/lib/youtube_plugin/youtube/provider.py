@@ -33,6 +33,7 @@ from .helper.utils import update_duplicate_items
 from .youtube_exceptions import InvalidGrant, LoginException
 from ..kodion import AbstractProvider, logging
 from ..kodion.constants import (
+    HOME_WINDOW_REFRESH,
     ADDON_ID,
     CHANNEL_ID,
     CLASSIC_MENU,
@@ -313,6 +314,13 @@ class Provider(AbstractProvider):
             if any(access_tokens):
                 access_manager.update_access_token(dev_id, access_token='')
             return client
+        stored_tokens = [token or None for token in access_tokens][:4]
+        stored_tokens += [None] * (4 - len(stored_tokens))
+        if (num_access_tokens
+                and client.convert_access_tokens(to_list=True) != stored_tokens):
+            # signed in by another invocation, e.g. for the own API keys,
+            # while this one keeps its client
+            client.set_access_token(access_tokens)
         if num_access_tokens == num_refresh_tokens and client.logged_in:
             return client
         self.log.debug(('# Access tokens:  %d',
@@ -1028,12 +1036,16 @@ class Provider(AbstractProvider):
     @AbstractProvider.register_path('^/sign/(?P<mode>[^/]+)/?$')
     @staticmethod
     def on_sign_x(provider, context, re_match):
-        return yt_login.process(
+        result = yt_login.process(
             re_match.group('mode'),
             provider,
             context,
             client=provider.get_client(context, refresh=True),
         )
+        if result[0]:
+            # the TV interface reloads its rows and menu
+            context.send_notification(HOME_WINDOW_REFRESH)
+        return result
 
     def _search_channel_or_playlist(self,
                                     context,

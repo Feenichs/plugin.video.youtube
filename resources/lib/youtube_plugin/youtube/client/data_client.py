@@ -35,6 +35,7 @@ from ...kodion.utils.convert_format import (
     strip_html_from_text,
 )
 from ...kodion.utils.datetime import (
+    parse_to_dt,
     since_epoch,
     strptime,
     yt_datetime_offset,
@@ -3176,7 +3177,8 @@ class YouTubeDataClient(YouTubeLoginClient):
                     'resourceId': {'videoId': video_id},
                     'title': snippet.get('title', ''),
                     'description': snippet.get('description', ''),
-                    'publishedAt': strptime(published),
+                    # e.g. '2026-11-26T10:00:00Z', strptime is for feeds
+                    'publishedAt': parse_to_dt(published),
                 },
                 'statistics': {
                     'likeCount': 0,

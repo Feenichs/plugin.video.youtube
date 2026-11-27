@@ -151,6 +151,8 @@ LICENSE_TOKEN = 'license_token'
 LICENSE_URL = 'license_url'
 HOME_WINDOW_ACTIVE = 'home_window_active'
 HOME_WINDOW_NOTICE = 'home_window_notice'
+# notification: reload the rows and the menu, e.g. after signing in
+HOME_WINDOW_REFRESH = 'home_window_refresh'
 HOME_WINDOW_TAB = 'home_window_tab'
 MARK_AS_LABEL = 'mark_as_label'
 PLAYER_DATA = 'player_json'
@@ -318,6 +320,7 @@ __all__ = (
     'LICENSE_URL',
     'HOME_WINDOW_ACTIVE',
     'HOME_WINDOW_NOTICE',
+    'HOME_WINDOW_REFRESH',
     'HOME_WINDOW_TAB',
     'MARK_AS_LABEL',
     'PLAYER_DATA',
