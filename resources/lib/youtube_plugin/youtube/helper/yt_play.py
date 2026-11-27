@@ -525,19 +525,19 @@ def process(provider, context, **_kwargs):
     Plays a video, playlist, or channel live stream.
 
     Video:
-    plugin://plugin.video.youtube/play/?video_id=<VIDEO_ID>
+    plugin://plugin.video.youtube.tv/play/?video_id=<VIDEO_ID>
 
     * VIDEO_ID: YouTube Video ID
 
     Playlist:
-    plugin://plugin.video.youtube/play/?playlist_id=<PLAYLIST_ID>[&order=<ORDER>][&action=<ACTION>]
+    plugin://plugin.video.youtube.tv/play/?playlist_id=<PLAYLIST_ID>[&order=<ORDER>][&action=<ACTION>]
 
     * PLAYLIST_ID: YouTube Playlist ID
     * ORDER: [ask(default)|normal|reverse|shuffle] optional playlist order
     * ACTION: [list|play|queue|None(default)] optional action to perform
 
     Channel live streams:
-    plugin://plugin.video.youtube/play/?channel_id=<CHANNEL_ID>[&live=X]
+    plugin://plugin.video.youtube.tv/play/?channel_id=<CHANNEL_ID>[&live=X]
 
     * CHANNEL_ID: YouTube Channel ID
     * X: optional index of live stream to play if channel has multiple live streams. 1 (default) for first live stream

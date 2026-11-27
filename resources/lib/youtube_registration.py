@@ -20,7 +20,7 @@ def register_api_keys(addon_id, api_key, client_id, client_secret):
 
     addon.xml
     ---
-    <import addon="plugin.video.youtube" version="6.0.0"/>
+    <import addon="plugin.video.youtube.tv" version="6.0.0"/>
     ---
 
     .py
@@ -31,7 +31,7 @@ def register_api_keys(addon_id, api_key, client_id, client_secret):
                                            client_id='825419953561-ert5tccq1r0upsuqdf5nm3le39czk23a.apps.googleusercontent.com',
                                            client_secret='Y5cE1IKzJQe1NZ0OsOoEqpu3')
     # then use your keys by appending an addon_id param to the plugin url
-    xbmc.executebuiltin('RunPlugin(plugin://plugin.video.youtube/channel/UCaBf1a-dpIsw8OxqH4ki2Kg/?addon_id=plugin.video.example)')
+    xbmc.executebuiltin('RunPlugin(plugin://plugin.video.youtube.tv/channel/UCaBf1a-dpIsw8OxqH4ki2Kg/?addon_id=plugin.video.example)')
     # addon_id will be passed to all following calls
     # also see youtube_authentication.py and youtube_requests.py
     ---

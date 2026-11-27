@@ -1,3 +1,11 @@
+## v7.4.4.12 (TV interface fork)
+### Changed
+- Own add-on id plugin.video.youtube.tv and name "YouTube für TV", so the
+  fork no longer replaces the original YouTube add-on and both can be
+  installed. The built-in web server uses port 50153 by default, the
+  original uses 50152. Settings and sign-in are not taken over from
+  plugin.video.youtube, see the README for moving them over.
+
 ## v7.4.4.11 (TV interface fork)
 ### Fixed
 - 24 fps videos no longer switch the display refresh rate twice, with two

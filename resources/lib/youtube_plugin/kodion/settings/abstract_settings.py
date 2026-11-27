@@ -446,7 +446,7 @@ class AbstractSettings(object):
         return False
 
     def httpd_port(self, value=None):
-        default = 50152
+        default = 50153
 
         if value is None:
             port = self.get_int(SETTINGS.HTTPD_PORT, default)

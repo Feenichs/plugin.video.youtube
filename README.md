@@ -1,4 +1,4 @@
-# YouTube for Kodi – TV interface fork
+# YouTube für TV (plugin.video.youtube.tv) – TV interface fork of YouTube for Kodi
 
 **Deutsch:** Dieser Fork des [YouTube-Addons für Kodi](https://github.com/anxdpanic/plugin.video.youtube)
 bringt eine Oberfläche wie die YouTube-App auf Fire TV und Smart-TVs: Tab-Leiste, Reihen mit
@@ -22,13 +22,30 @@ number of bug fixes, see [changelog.txt](changelog.txt).
 
 ## Installation
 
+**Easiest, with automatic updates:** install the [Feenichs Add-ons repository](https://github.com/Feenichs/kodi-repository)
+(add the source `https://feenichs.github.io/kodi-repository/` in Kodi's file manager, install
+`repository.feenichs-….zip` from it via *Add-ons → Install from zip file*, with *Unknown sources* enabled), then install the add-on via
+*Install from repository → Feenichs Add-ons*.
+
+Or install a single zip:
+
 1. Download the ZIP from the [releases](../../releases) of this repository.
 2. In Kodi: *Settings → System → Add-ons* → enable *Unknown sources*.
 3. *Add-ons → Install from zip file* → select the ZIP.
 
 The TV interface opens when starting the add-on. It can be disabled in the add-on settings
-(*General → TV interface*). Kodi may replace this version with an update of the original add-on;
-disable automatic updates for the add-on to keep it.
+(*General → TV interface*).
+
+**Since 7.4.4.12** the fork has its own add-on id `plugin.video.youtube.tv` (name "YouTube für TV"), so
+it no longer replaces the original `plugin.video.youtube` and both can be installed. Its built-in web
+server uses port 50153 by default instead of 50152, so that both can run. Other add-ons that play
+YouTube videos (trailers, for example) still call the original add-on.
+
+**Coming from an older version of the fork:** to keep sign-in, API keys, settings and history, copy
+`userdata/addon_data/plugin.video.youtube` to `userdata/addon_data/plugin.video.youtube.tv` **before**
+installing, but delete the caches `cache.sqlite` and `requests_cache.sqlite` in its subfolders (their cached
+lists contain links with the old id). Then install, enable the add-on under *Add-ons → My add-ons* if needed, update keymaps or
+favourites that use the old id and uninstall the old add-on (or keep it for other add-ons).
 
 This is an unofficial fork and not endorsed by Google or the original authors.
 

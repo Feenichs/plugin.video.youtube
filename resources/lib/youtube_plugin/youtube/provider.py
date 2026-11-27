@@ -399,7 +399,7 @@ class Provider(AbstractProvider):
         """
         Lists all playlists of a channel.
 
-        plugin://plugin.video.youtube/channel/<CHANNEL_ID>/playlists/
+        plugin://plugin.video.youtube.tv/channel/<CHANNEL_ID>/playlists/
 
         * CHANNEL_ID: YouTube Channel ID
         """
@@ -502,11 +502,11 @@ class Provider(AbstractProvider):
         """
         List live streams for a given channel.
 
-        plugin://plugin.video.youtube/channel/<CHANNEL_ID>/live
+        plugin://plugin.video.youtube.tv/channel/<CHANNEL_ID>/live
 
         or
 
-        plugin://plugin.video.youtube/channel/<CHANNEL_ID>/playlist/<PLAYLIST_ID>
+        plugin://plugin.video.youtube.tv/channel/<CHANNEL_ID>/playlist/<PLAYLIST_ID>
 
         * CHANNEL_ID: YouTube channel ID
         * PLAYLIST_ID: YouTube live stream playlist ID beginning with UULV
@@ -610,11 +610,11 @@ class Provider(AbstractProvider):
         """
         List shorts for channel.
 
-        plugin://plugin.video.youtube/channel/<CHANNEL_ID>/shorts
+        plugin://plugin.video.youtube.tv/channel/<CHANNEL_ID>/shorts
 
         or
 
-        plugin://plugin.video.youtube/channel/<CHANNEL_ID>/playlist/<PLAYLIST_ID>
+        plugin://plugin.video.youtube.tv/channel/<CHANNEL_ID>/playlist/<PLAYLIST_ID>
 
         * CHANNEL_ID: YouTube channel ID
         * PLAYLIST_ID: YouTube live stream playlist ID beginning with UUSH
@@ -670,11 +670,11 @@ class Provider(AbstractProvider):
         """
         Lists the videos of a playlist.
 
-        plugin://plugin.video.youtube/channel/<CHANNEL_ID>/playlist/<PLAYLIST_ID>
+        plugin://plugin.video.youtube.tv/channel/<CHANNEL_ID>/playlist/<PLAYLIST_ID>
 
         or
 
-        plugin://plugin.video.youtube/playlist/<PLAYLIST_ID>
+        plugin://plugin.video.youtube.tv/playlist/<PLAYLIST_ID>
 
         * CHANNEL_ID: ['mine'|YouTube Channel ID]
         * PLAYLIST_ID: YouTube Playlist ID
@@ -713,7 +713,7 @@ class Provider(AbstractProvider):
         """
         Lists a playlist folder and all uploaded videos of a channel.
 
-        plugin://plugin.video.youtube/<ID_TYPE>/<ID>
+        plugin://plugin.video.youtube.tv/<ID_TYPE>/<ID>
 
         * ID_TYPE: channel|handle|user
         * ID: YouTube ID

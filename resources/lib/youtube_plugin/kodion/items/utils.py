@@ -19,7 +19,12 @@ from .image_item import ImageItem
 from .media_item import AudioItem, VideoItem
 from .. import logging
 from ..compatibility import string_type, to_str
+from ..constants import ADDON_ID
 from ..utils.datetime import strptime
+
+
+_ORIGINAL_ADDON_URI = 'plugin://plugin.video.youtube/'
+_ADDON_URI = 'plugin://%s/' % ADDON_ID
 
 
 _ITEM_TYPES = {
@@ -66,7 +71,12 @@ def from_json(json_data, *args):
         if json_data == to_str(None):
             # Channel bookmark that will be updated. Store timestamp for update
             return bookmark_timestamp
-        json_data = json.loads(json_data, object_hook=_decoder)
+        # Items saved by the original add-on, whose data was taken over, link to
+        # its id
+        json_data = json.loads(
+            json_data.replace(_ORIGINAL_ADDON_URI, _ADDON_URI),
+            object_hook=_decoder,
+        )
 
     item_type = json_data.get('type')
     if not item_type or item_type not in _ITEM_TYPES:

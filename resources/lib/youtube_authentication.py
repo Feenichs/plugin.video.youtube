@@ -71,7 +71,7 @@ def sign_in(addon_id):
 
     addon.xml
     ---
-    <import addon="plugin.video.youtube" version="6.1.0"/>
+    <import addon="plugin.video.youtube.tv" version="6.1.0"/>
     ---
 
     .py
@@ -108,7 +108,7 @@ def sign_out(addon_id):
 
     addon.xml
     ---
-    <import addon="plugin.video.youtube" version="6.1.0"/>
+    <import addon="plugin.video.youtube.tv" version="6.1.0"/>
     ---
 
     .py

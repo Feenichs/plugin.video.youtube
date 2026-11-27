@@ -253,7 +253,7 @@
                 <align>center</align><aligny>center</aligny>
                 <font>font30_title</font>
                 <textcolor>FFF1F1F1</textcolor>
-                <label>$ADDON[plugin.video.youtube 30838]  &#x203A;</label>
+                <label>$ADDON[plugin.video.youtube.tv 30838]  &#x203A;</label>
                 <visible>String.IsEqual(ListItem.Property(tile),all)</visible>
             </control>
             <control type="label">
@@ -354,7 +354,7 @@
                 <align>center</align><aligny>center</aligny>
                 <font>font30_title</font>
                 <textcolor>FFF1F1F1</textcolor>
-                <label>$ADDON[plugin.video.youtube 30838]  &#x203A;</label>
+                <label>$ADDON[plugin.video.youtube.tv 30838]  &#x203A;</label>
                 <visible>String.IsEqual(ListItem.Property(tile),all)</visible>
             </control>
             <control type="label">
@@ -476,7 +476,7 @@
                 <align>center</align><aligny>center</aligny>
                 <font>font30_title</font>
                 <textcolor>FFF1F1F1</textcolor>
-                <label>$ADDON[plugin.video.youtube 30838]  &#x203A;</label>
+                <label>$ADDON[plugin.video.youtube.tv 30838]  &#x203A;</label>
                 <visible>String.IsEqual(ListItem.Property(tile),all)</visible>
             </control>
             <control type="label">
@@ -577,7 +577,7 @@
                 <align>center</align><aligny>center</aligny>
                 <font>font30_title</font>
                 <textcolor>FFF1F1F1</textcolor>
-                <label>$ADDON[plugin.video.youtube 30838]  &#x203A;</label>
+                <label>$ADDON[plugin.video.youtube.tv 30838]  &#x203A;</label>
                 <visible>String.IsEqual(ListItem.Property(tile),all)</visible>
             </control>
             <control type="label">
@@ -699,7 +699,7 @@
                 <align>center</align><aligny>center</aligny>
                 <font>font30_title</font>
                 <textcolor>FFF1F1F1</textcolor>
-                <label>$ADDON[plugin.video.youtube 30838]  &#x203A;</label>
+                <label>$ADDON[plugin.video.youtube.tv 30838]  &#x203A;</label>
                 <visible>String.IsEqual(ListItem.Property(tile),all)</visible>
             </control>
             <control type="label">
@@ -800,7 +800,7 @@
                 <align>center</align><aligny>center</aligny>
                 <font>font30_title</font>
                 <textcolor>FFF1F1F1</textcolor>
-                <label>$ADDON[plugin.video.youtube 30838]  &#x203A;</label>
+                <label>$ADDON[plugin.video.youtube.tv 30838]  &#x203A;</label>
                 <visible>String.IsEqual(ListItem.Property(tile),all)</visible>
             </control>
             <control type="label">
@@ -922,7 +922,7 @@
                 <align>center</align><aligny>center</aligny>
                 <font>font30_title</font>
                 <textcolor>FFF1F1F1</textcolor>
-                <label>$ADDON[plugin.video.youtube 30838]  &#x203A;</label>
+                <label>$ADDON[plugin.video.youtube.tv 30838]  &#x203A;</label>
                 <visible>String.IsEqual(ListItem.Property(tile),all)</visible>
             </control>
             <control type="label">
@@ -1023,7 +1023,7 @@
                 <align>center</align><aligny>center</aligny>
                 <font>font30_title</font>
                 <textcolor>FFF1F1F1</textcolor>
-                <label>$ADDON[plugin.video.youtube 30838]  &#x203A;</label>
+                <label>$ADDON[plugin.video.youtube.tv 30838]  &#x203A;</label>
                 <visible>String.IsEqual(ListItem.Property(tile),all)</visible>
             </control>
             <control type="label">
@@ -1145,7 +1145,7 @@
                 <align>center</align><aligny>center</aligny>
                 <font>font30_title</font>
                 <textcolor>FFF1F1F1</textcolor>
-                <label>$ADDON[plugin.video.youtube 30838]  &#x203A;</label>
+                <label>$ADDON[plugin.video.youtube.tv 30838]  &#x203A;</label>
                 <visible>String.IsEqual(ListItem.Property(tile),all)</visible>
             </control>
             <control type="label">
@@ -1246,7 +1246,7 @@
                 <align>center</align><aligny>center</aligny>
                 <font>font30_title</font>
                 <textcolor>FFF1F1F1</textcolor>
-                <label>$ADDON[plugin.video.youtube 30838]  &#x203A;</label>
+                <label>$ADDON[plugin.video.youtube.tv 30838]  &#x203A;</label>
                 <visible>String.IsEqual(ListItem.Property(tile),all)</visible>
             </control>
             <control type="label">
@@ -1368,7 +1368,7 @@
                 <align>center</align><aligny>center</aligny>
                 <font>font30_title</font>
                 <textcolor>FFF1F1F1</textcolor>
-                <label>$ADDON[plugin.video.youtube 30838]  &#x203A;</label>
+                <label>$ADDON[plugin.video.youtube.tv 30838]  &#x203A;</label>
                 <visible>String.IsEqual(ListItem.Property(tile),all)</visible>
             </control>
             <control type="label">
@@ -1469,7 +1469,7 @@
                 <align>center</align><aligny>center</aligny>
                 <font>font30_title</font>
                 <textcolor>FFF1F1F1</textcolor>
-                <label>$ADDON[plugin.video.youtube 30838]  &#x203A;</label>
+                <label>$ADDON[plugin.video.youtube.tv 30838]  &#x203A;</label>
                 <visible>String.IsEqual(ListItem.Property(tile),all)</visible>
             </control>
             <control type="label">
@@ -1591,7 +1591,7 @@
                 <align>center</align><aligny>center</aligny>
                 <font>font30_title</font>
                 <textcolor>FFF1F1F1</textcolor>
-                <label>$ADDON[plugin.video.youtube 30838]  &#x203A;</label>
+                <label>$ADDON[plugin.video.youtube.tv 30838]  &#x203A;</label>
                 <visible>String.IsEqual(ListItem.Property(tile),all)</visible>
             </control>
             <control type="label">
@@ -1692,7 +1692,7 @@
                 <align>center</align><aligny>center</aligny>
                 <font>font30_title</font>
                 <textcolor>FFF1F1F1</textcolor>
-                <label>$ADDON[plugin.video.youtube 30838]  &#x203A;</label>
+                <label>$ADDON[plugin.video.youtube.tv 30838]  &#x203A;</label>
                 <visible>String.IsEqual(ListItem.Property(tile),all)</visible>
             </control>
             <control type="label">
@@ -1814,7 +1814,7 @@
                 <align>center</align><aligny>center</aligny>
                 <font>font30_title</font>
                 <textcolor>FFF1F1F1</textcolor>
-                <label>$ADDON[plugin.video.youtube 30838]  &#x203A;</label>
+                <label>$ADDON[plugin.video.youtube.tv 30838]  &#x203A;</label>
                 <visible>String.IsEqual(ListItem.Property(tile),all)</visible>
             </control>
             <control type="label">
@@ -1915,7 +1915,7 @@
                 <align>center</align><aligny>center</aligny>
                 <font>font30_title</font>
                 <textcolor>FFF1F1F1</textcolor>
-                <label>$ADDON[plugin.video.youtube 30838]  &#x203A;</label>
+                <label>$ADDON[plugin.video.youtube.tv 30838]  &#x203A;</label>
                 <visible>String.IsEqual(ListItem.Property(tile),all)</visible>
             </control>
             <control type="label">
@@ -2042,7 +2042,7 @@
                 <align>center</align><aligny>center</aligny>
                 <font>font30_title</font>
                 <textcolor>FFF1F1F1</textcolor>
-                <label>$ADDON[plugin.video.youtube 30838]  &#x203A;</label>
+                <label>$ADDON[plugin.video.youtube.tv 30838]  &#x203A;</label>
                 <visible>String.IsEqual(ListItem.Property(tile),all)</visible>
             </control>
             <control type="label">
@@ -2143,7 +2143,7 @@
                 <align>center</align><aligny>center</aligny>
                 <font>font30_title</font>
                 <textcolor>FFF1F1F1</textcolor>
-                <label>$ADDON[plugin.video.youtube 30838]  &#x203A;</label>
+                <label>$ADDON[plugin.video.youtube.tv 30838]  &#x203A;</label>
                 <visible>String.IsEqual(ListItem.Property(tile),all)</visible>
             </control>
             <control type="label">
@@ -2253,7 +2253,7 @@
             <align>center</align>
             <font>font13</font>
             <textcolor>FFAAAAAA</textcolor>
-            <label>$ADDON[plugin.video.youtube 30839]</label>
+            <label>$ADDON[plugin.video.youtube.tv 30839]</label>
             <visible>String.IsEqual(Window.Property(loading),true)</visible>
             <animation effect="fade" start="100" end="40" time="800" pulse="true" condition="true">Conditional</animation>
         </control>
@@ -2262,7 +2262,7 @@
             <align>center</align>
             <font>font14</font>
             <textcolor>FFAAAAAA</textcolor>
-            <label>$ADDON[plugin.video.youtube 30840]</label>
+            <label>$ADDON[plugin.video.youtube.tv 30840]</label>
             <visible>String.IsEqual(Window.Property(empty),true) + !String.IsEqual(Window.Property(loading),true)</visible>
         </control>
     </controls>
