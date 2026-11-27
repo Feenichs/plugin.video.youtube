@@ -2431,3 +2431,7 @@ msgstr "HTTP-Server-Port war nicht verfügbar, verwende jetzt Port %s"
 msgctxt "#30863"
 msgid "Your API keys are not signed in. Please confirm the following code."
 msgstr "Deine API-Schlüssel sind nicht angemeldet. Bitte bestätige den folgenden Code."
+
+msgctxt "#30864"
+msgid "Scan the QR code with your phone."
+msgstr "Scanne den QR-Code mit dem Handy."

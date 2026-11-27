@@ -344,6 +344,7 @@ class XbmcContext(AbstractContext):
         'setup_wizard.prompt.subtitles': 287,
         'shorts': 30736,
         'sign.again.keys': 30863,
+        'sign.qr': 30864,
         'sign.enter_code': 30519,
         'sign.go_to': 30502,
         'sign.in': 30111,

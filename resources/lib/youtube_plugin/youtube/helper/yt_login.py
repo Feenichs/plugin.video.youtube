@@ -10,6 +10,7 @@
 
 from __future__ import absolute_import, division, unicode_literals
 
+from .sign_in_dialog import SignInDialog, create_qr_image, qr_url
 from ..youtube_exceptions import LoginException
 from ...kodion import logging
 
@@ -118,11 +119,25 @@ def _do_login(provider, context, client=None, **kwargs):
                 ui.bold(user_code),
             ))
 
-            with ui.create_progress_dialog(
+            qr_image = create_qr_image(
+                qr_url(json_data.get('verification_url') or verification_url,
+                       user_code),
+                device_code[-12:],
+            )
+            if qr_image:
+                progress_dialog = SignInDialog.create(
+                    context,
+                    heading=localize('sign.in'),
+                    text='[CR][CR]'.join((localize('sign.qr'), message)),
+                    image=qr_image,
+                )
+            else:
+                progress_dialog = ui.create_progress_dialog(
                     heading=localize('sign.in'),
                     message=message,
                     background=False
-            ) as progress_dialog:
+                )
+            with progress_dialog:
                 steps = ((10 * 60) // interval)  # 10 Minutes
                 progress_dialog.set_total(steps)
                 for _ in range(steps):

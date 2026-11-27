@@ -1,3 +1,11 @@
+## v7.4.4.16 (TV interface fork)
+### Added
+- Signing in shows a QR code next to each code: it opens the sign-in page
+  with the code already filled in. Needs script.module.pyqrcode from the Kodi repository.
+### Fixed
+- Signing in by hand while the token of the own API keys was missing also
+  started the automatic sign-in, two sign-ins ran at the same time.
+
 ## v7.4.4.15 (TV interface fork)
 ### Fixed
 - After confirming the code of a sign-in started by the add-on (for the own

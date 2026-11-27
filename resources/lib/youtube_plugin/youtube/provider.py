@@ -158,6 +158,9 @@ class Provider(AbstractProvider):
         other tokens and only asks to confirm the code of the own keys.
         Signing out is no fix, it revokes the tokens on every device.
         """
+        if context.get_path().startswith('/sign/'):
+            # signing in or out right now
+            return
         refresh_tokens, num_refresh_tokens = access_manager.get_refresh_tokens()
         user_slot = YouTubePlayerClient.TOKEN_TYPES['user']
         if (not num_refresh_tokens
