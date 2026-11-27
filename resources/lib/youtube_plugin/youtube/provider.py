@@ -71,6 +71,11 @@ from ..kodion.utils.convert_format import (
 from ..kodion.utils.datetime import now, since_epoch
 
 
+# set once the sign-in was started for the own API keys, see
+# Provider._check_sign_in_covers_keys
+SIGN_IN_KEYS_PROPERTY = 'sign_in_keys_started'
+
+
 class Provider(AbstractProvider):
     log = logging.getLogger(__name__)
 
@@ -141,6 +146,34 @@ class Provider(AbstractProvider):
             )
             self._client.reinit(**kwargs)
 
+    def _check_sign_in_covers_keys(self, context, access_manager):
+        """
+        The sign-in has no token for the own API keys when they were entered
+        after signing in, or when their access was revoked, e.g. by signing
+        out on another device with the same keys. Every request for the
+        account's own lists is then skipped ("Invalid or disabled client")
+        and they stay empty.
+        Starts the sign-in once per Kodi session in that case: it keeps the
+        other tokens and only asks to confirm the code of the own keys.
+        Signing out is no fix, it revokes the tokens on every device.
+        """
+        refresh_tokens, num_refresh_tokens = access_manager.get_refresh_tokens()
+        user_slot = YouTubePlayerClient.TOKEN_TYPES['user']
+        if (not num_refresh_tokens
+                or (len(refresh_tokens) > user_slot
+                    and refresh_tokens[user_slot])):
+            return
+        ui = context.get_ui()
+        if ui.get_property(SIGN_IN_KEYS_PROPERTY):
+            return
+        ui.set_property(SIGN_IN_KEYS_PROPERTY)
+        self.log.info('Signed in without the own API keys - Signing in')
+        ui.show_notification(context.localize('sign.again.keys'),
+                             time_ms=10000)
+        context.execute('RunPlugin({0})'.format(
+            context.create_uri(('sign', 'in'))
+        ))
+
     def get_client(self, context, refresh=False):
         access_manager = context.get_access_manager()
         api_store = context.get_api_store()
@@ -197,6 +230,7 @@ class Provider(AbstractProvider):
                                user=user,
                                switch=switch)
 
+        keys_changed = False
         if key_details:
             keys_changed = access_manager.keys_changed(
                 addon_id=dev_id,
@@ -216,6 +250,16 @@ class Provider(AbstractProvider):
             if keys_changed:
                 self.log.info('API key set changed - Signing out')
                 yt_login.process(yt_login.SIGN_OUT, self, context)
+
+        user_config = configs.get('user') or {}
+        # only with an own client id signing in asks for a token of the keys
+        check_keys_signed_in = (
+            not dev_id
+            and not keys_changed
+            and api_store.get_current_switch() == 'user'
+            and user_config.get('id')
+            and user_config.get('secret')
+        )
 
         (
             access_tokens,
@@ -256,6 +300,9 @@ class Provider(AbstractProvider):
                 configs=configs,
                 access_tokens=access_tokens,
             )
+
+        if check_keys_signed_in:
+            self._check_sign_in_covers_keys(context, access_manager)
 
         (
             refresh_tokens,

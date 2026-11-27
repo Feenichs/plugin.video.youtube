@@ -1737,3 +1737,7 @@ msgstr ""
 msgctxt "#30862"
 msgid "HTTP server port was unavailable, now using port %s"
 msgstr ""
+
+msgctxt "#30863"
+msgid "Your API keys are not signed in. Please confirm the following code."
+msgstr ""

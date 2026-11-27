@@ -41,6 +41,11 @@ it no longer replaces the original `plugin.video.youtube` and both can be instal
 server uses port 50153 by default instead of 50152, so that both can run. Other add-ons that play
 YouTube videos (trailers, for example) still call the original add-on.
 
+**Own API keys:** best enter them before signing in. If they are added after signing in, or their access was
+revoked (signing out on another device with the same keys revokes it for the whole account), the sign-in has no
+token for them and lists of your account would stay empty. The add-on notices this and starts the sign-in once per
+Kodi start: confirm the one code it shows, your other devices stay signed in.
+
 **Coming from an older version of the fork:** to keep sign-in, API keys, settings and history, copy
 `userdata/addon_data/plugin.video.youtube` to `userdata/addon_data/plugin.video.youtube.tv` **before**
 installing, but delete the caches `cache.sqlite` and `requests_cache.sqlite` in its subfolders (their cached

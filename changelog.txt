@@ -1,3 +1,13 @@
+## v7.4.4.14 (TV interface fork)
+### Fixed
+- With own API keys, the lists of the account (subscriptions, playlists,
+  "My channel") stayed empty when the keys were entered after signing in, or
+  when their access was revoked by signing out on another device with the
+  same keys: the sign-in had no token for them, and every request was
+  skipped ("Invalid or disabled client"). The add-on now notices this and
+  starts the sign-in once per Kodi start; it keeps the other tokens and only
+  asks to confirm the code of the own keys.
+
 ## v7.4.4.13 (TV interface fork)
 ### Fixed
 - "My Subscriptions" and the subscriptions in the TV interface stayed empty
