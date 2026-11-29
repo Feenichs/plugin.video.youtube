@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+    Replaces the original YouTube add-on (same id) and passes every call of
+    plugin://plugin.video.youtube/... on to plugin://plugin.video.youtube.tv/...
+    so that Kore, other add-ons and old favourites use "YouTube für TV".
+    The high version keeps the official repository from "updating" it back.
+-->
+<addon id="plugin.video.youtube" name="YouTube (Weiterleitung zu YouTube für TV)" version="99.0.0" provider-name="Feenichs">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0"/>
+        <import addon="plugin.video.youtube.tv" version="7.4.4.17"/>
+    </requires>
+    <extension point="xbmc.python.pluginsource" library="main.py">
+        <provides>video</provides>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en_GB">Redirects YouTube calls to "YouTube für TV"</summary>
+        <summary lang="de_DE">Leitet YouTube-Aufrufe an "YouTube für TV" weiter</summary>
+        <description lang="en_GB">Stands in for the original YouTube add-on: every plugin://plugin.video.youtube/ link (Kore, other add-ons, favourites) is passed on to plugin.video.youtube.tv.</description>
+        <description lang="de_DE">Ersetzt das originale YouTube-Add-on: Jeder Link plugin://plugin.video.youtube/ (Kore, andere Add-ons, Favoriten) wird an plugin.video.youtube.tv weitergegeben.</description>
+        <platform>all</platform>
+        <license>GPL-2.0-only</license>
+        <source>https://github.com/Feenichs/plugin.video.youtube</source>
+        <assets>
+            <icon>resources/icon.png</icon>
+        </assets>
+    </extension>
+</addon>

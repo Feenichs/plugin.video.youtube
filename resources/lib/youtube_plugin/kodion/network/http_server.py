@@ -53,7 +53,11 @@ class HTTPServer(ThreadingMixIn, TCPServer):
     socket_type = socket.SOCK_STREAM
     request_queue_size = 5
     allow_reuse_address = True
-    allow_reuse_port = True
+    # SO_REUSEPORT would let a second server (e.g. the original YouTube add-on
+    # with the same default port) bind the same port, and the kernel would
+    # then hand requests to either server at random. Without it, binding a
+    # port in use fails and the port fallback takes over.
+    allow_reuse_port = False
 
     daemon_threads = False
     block_on_close = True

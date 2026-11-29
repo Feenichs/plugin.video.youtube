@@ -1,3 +1,15 @@
+## v7.4.4.17 (TV interface fork)
+### Fixed
+- With the original YouTube add-on installed as well and the settings moved
+  over from it, videos often failed to play and only started on the second
+  or third try: both add-ons ran their HTTP server on the same port (50152),
+  and Kodi's requests for the manifest reached the wrong add-on at random. A port in use is now detected and the
+  add-on moves to a free port.
+### Added
+- redirect/plugin.video.youtube: a small add-on to install in place of the
+  original one. It passes every plugin://plugin.video.youtube/... call (e.g.
+  from Kore or other add-ons) on to this add-on.
+
 ## v7.4.4.16 (TV interface fork)
 ### Added
 - Signing in shows a QR code next to each code: it opens the sign-in page

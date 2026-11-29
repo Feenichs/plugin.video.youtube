@@ -39,7 +39,13 @@ The TV interface opens when starting the add-on. It can be disabled in the add-o
 **Since 7.4.4.12** the fork has its own add-on id `plugin.video.youtube.tv` (name "YouTube für TV"), so
 it no longer replaces the original `plugin.video.youtube` and both can be installed. Its built-in web
 server uses port 50153 by default instead of 50152, so that both can run. Other add-ons that play
-YouTube videos (trailers, for example) still call the original add-on.
+YouTube videos (trailers, for example) and Kore still call the original add-on.
+
+**Redirect instead of the original (since 7.4.4.17):** if you no longer need the original add-on, install
+`plugin.video.youtube-redirect-99.0.0.zip` from the [releases](../../releases) (source in
+[redirect/plugin.video.youtube](redirect/plugin.video.youtube)). It takes the place of the original add-on and
+passes every `plugin://plugin.video.youtube/...` call (Kore, other add-ons, favourites) on to "YouTube für TV".
+It is not in the repository on purpose, so that nobody's original add-on gets replaced by an update.
 
 **Own API keys:** best enter them before signing in. If they are added after signing in, or their access was
 revoked (signing out on another device with the same keys revokes it for the whole account), the sign-in has no
